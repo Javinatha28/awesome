@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para ti ✨</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: #010107;
+    color: white;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* =====================================================
+   PÁGINAS
+===================================================== */
+
+.page {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 20% 20%,
+            rgba(70, 35, 180, .18),
+            transparent 30%),
+
+        radial-gradient(circle at 80% 70%,
+            rgba(210, 40, 180, .12),
+            transparent 28%),
+
+        radial-gradient(circle at 50% 50%,
+            rgba(20, 80, 180, .08),
+            transparent 50%),
+
+        #010108;
+}
+
+/* =====================================================
+   NEBULOSAS
+===================================================== */
+
+.nebula {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .15;
+    pointer-events: none;
+}
+
+.nebula.one {
+    width: 550px;
+    height: 550px;
+    left: -200px;
+    top: -100px;
+    background: #4f2bff;
+    animation: nebula1 18s ease-in-out infinite alternate;
+}
+
+.nebula.two {
+    width: 500px;
+    height: 500px;
+    right: -180px;
+    bottom: -150px;
+    background: #ff36c4;
+    animation: nebula2 20s ease-in-out infinite alternate;
+}
+
+.nebula.three {
+    width: 400px;
+    height: 400px;
+    left: 45%;
+    top: 30%;
+    background: #008cff;
+    animation: nebula3 16s ease-in-out infinite alternate;
+}
+
+@keyframes nebula1 {
+    to {
+        transform: translate(80px, 50px) scale(1.25);
+    }
+}
+
+@keyframes nebula2 {
+    to {
+        transform: translate(-80px, -40px) scale(1.2);
+    }
+}
+
+@keyframes nebula3 {
+    to {
+        transform: translate(60px, -50px) scale(1.3);
+    }
+}
+
+/* =====================================================
+   ESTRELLAS
+===================================================== */
+
+.stars {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    border-radius: 50%;
+
+    animation:
+        twinkle var(--duration)
+        ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: .15;
+        transform: scale(.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.6);
+    }
+}
+
+/* =====================================================
+   ESTRELLAS FUGACES
+===================================================== */
+
+.shooting-star {
+    position: absolute;
+    width: 130px;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #a4caff,
+        white
+    );
+
+    opacity: 0;
+    transform: rotate(-35deg);
+
+    animation: shooting 8s linear infinite;
+    z-index: 2;
+}
+
+.shooting-star.s1 {
+    top: 15%;
+    left: 10%;
+}
+
+.shooting-star.s2 {
+    top: 35%;
+    left: 65%;
+    animation-delay: 4s;
+}
+
+@keyframes shooting {
+    0%, 75% {
+        opacity: 0;
+        transform:
+            translate(0, 0)
+            rotate(-35deg);
+    }
+
+    78% {
+        opacity: 1;
+    }
+
+    88% {
+        opacity: 0;
+        transform:
+            translate(350px, 250px)
+            rotate(-35deg);
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* =====================================================
+   PÁGINA 1
+===================================================== */
+
+#page1 {
+    z-index: 20;
+
+    transition:
+        opacity 1.5s ease,
+        transform 1.5s ease,
+        filter 1.5s ease;
+}
+
+#page1.hide {
+    opacity: 0;
+    transform: scale(1.12);
+    filter: blur(8px);
+    pointer-events: none;
+}
+
+.intro {
+    position: relative;
+    z-index: 10;
+
+    text-align: center;
+    cursor: pointer;
+
+    padding: 30px;
+}
+
+.intro-title {
+    font-family:
+        "Brush Script MT",
+        "Segoe Script",
+        cursive;
+
+    font-size: clamp(45px, 7vw, 95px);
+
+    font-weight: 400;
+    line-height: 1.3;
+
+    color: #79baff;
+
+    text-shadow:
+        0 0 5px #168cff,
+        0 0 12px #168cff,
+        0 0 25px #743cff,
+        0 0 45px #3f00ff;
+
+    animation: titleGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    from {
+        filter: brightness(.9);
+        transform: scale(1);
+    }
+
+    to {
+        filter: brightness(1.3);
+        transform: scale(1.025);
+    }
+}
+
+.continue {
+    margin-top: 70px;
+
+    color: #c7baff;
+
+    font-size: 14px;
+    letter-spacing: 3px;
+
+    animation: blink 2s ease-in-out infinite;
+}
+
+.arrow {
+    margin-top: 15px;
+
+    color: #8b7cff;
+    font-size: 35px;
+
+    text-shadow:
+        0 0 10px #604cff,
+        0 0 20px #604cff;
+
+    animation: arrow 1.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: .3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes arrow {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(12px);
+    }
+}
+
+/* =====================================================
+   PÁGINA 2
+===================================================== */
+
+#page2 {
+    z-index: 10;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transform: scale(1.06);
+
+    transition:
+        opacity 1.8s ease,
+        transform 1.8s ease;
+}
+
+#page2.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+/* =====================================================
+   ESCENA
+===================================================== */
+
+.scene {
+    position: relative;
+
+    width: min(900px, 100vw);
+    height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 5;
+}
+
+/* =====================================================
+   MENSAJES
+===================================================== */
+
+#message {
+    position: absolute;
+
+    top: 7%;
+    left: 50%;
+
+    width: min(700px, 88vw);
+
+    transform:
+        translateX(-50%)
+        translateY(20px);
+
+    text-align: center;
+
+    font-family:
+        "Segoe Print",
+        "Comic Sans MS",
+        cursive;
+
+    font-size: clamp(17px, 2vw, 25px);
+
+    line-height: 1.7;
+
+    color: #f1efff;
+
+    text-shadow:
+        0 0 7px #7565ff,
+        0 0 15px rgba(80, 100, 255, .65);
+
+    opacity: 0;
+    filter: blur(6px);
+
+    transition:
+        opacity 1.3s ease,
+        transform 1.3s ease,
+        filter 1.3s ease;
+
+    z-index: 30;
+}
+
+#message.visible {
+    opacity: 1;
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+
+    filter: blur(0);
+}
+
+#message.hidden {
+    opacity: 0;
+
+    transform:
+        translateX(-50%)
+        translateY(-15px);
+
+    filter: blur(5px);
+}
+
+.highlight {
+    color: #ff9de1;
+
+    text-shadow:
+        0 0 8px #ff55bd,
+        0 0 18px #8c54ff;
+}
+
+/* =====================================================
+   LIRIO
+===================================================== */
+
+#lily {
+    position: absolute;
+
+    width: min(470px, 78vw);
+
+    left: 50%;
+    top: 57%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 8;
+
+    filter:
+        drop-shadow(0 0 5px #168cff)
+        drop-shadow(0 0 15px #7045ff)
+        drop-shadow(0 0 28px rgba(255, 60, 190, .35));
+}
+
+/* =====================================================
+   PARTES DEL LIRIO
+===================================================== */
+
+.lily-part {
+    fill: rgba(80, 90, 255, .025);
+
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    stroke-dasharray: 2000;
+    stroke-dashoffset: 2000;
+
+    opacity: 0;
+
+    transition:
+        stroke-dashoffset 4s ease,
+        opacity 2s ease,
+        fill 2s ease;
+}
+
+.lily-part.active {
+    stroke-dashoffset: 0;
+    opacity: 1;
+
+    fill: rgba(100, 70, 255, .06);
+
+    animation:
+        flowerGlow 2.5s ease-in-out infinite alternate;
+}
+
+.blue {
+    stroke: #45baff;
+}
+
+.purple {
+    stroke: #a36cff;
+}
+
+.pink {
+    stroke: #ff72cf;
+}
+
+.white {
+    stroke: #d9f4ff;
+}
+
+@keyframes flowerGlow {
+    from {
+        filter: brightness(.9);
+    }
+
+    to {
+        filter:
+            brightness(1.5)
+            drop-shadow(0 0 4px currentColor);
+    }
+}
+
+/* =====================================================
+   ESTAMBRES
+===================================================== */
+
+.stamen-tip {
+    fill: #ff8bdc;
+
+    opacity: 0;
+
+    filter:
+        drop-shadow(0 0 5px #ff55bd)
+        drop-shadow(0 0 12px #ff55bd);
+
+    transition: opacity 2s ease;
+}
+
+.stamen-tip.active {
+    opacity: 1;
+}
+
+/* =====================================================
+   CENTRO DEL LIRIO
+===================================================== */
+
+.flower-core {
+    fill: white;
+    opacity: 0;
+
+    transition: opacity 2s ease;
+
+    filter:
+        drop-shadow(0 0 8px white)
+        drop-shadow(0 0 18px #ff79da);
+}
+
+.flower-core.active {
+    opacity: 1;
+    animation: coreGlow 1.8s infinite alternate;
+}
+
+@keyframes coreGlow {
+    to {
+        filter:
+            drop-shadow(0 0 15px white)
+            drop-shadow(0 0 30px #ff65d0)
+            drop-shadow(0 0 45px #715cff);
+    }
+}
+
+/* =====================================================
+   PORTAL
+===================================================== */
+
+.portal {
+    position: absolute;
+
+    width: 330px;
+    height: 75px;
+
+    left: 50%;
+    bottom: 7%;
+
+    transform:
+        translateX(-50%)
+        scaleY(.65);
+
+    border-radius: 50%;
+
+    border:
+        2px solid rgba(70, 160, 255, .8);
+
+    box-shadow:
+        0 0 10px #348cff,
+        0 0 25px #6940ff,
+        0 0 50px rgba(255, 60, 200, .4),
+        inset 0 0 25px rgba(50, 150, 255, .6);
+
+    opacity: 0;
+
+    transition: opacity 2s ease;
+
+    animation:
+        portalPulse 2.5s ease-in-out infinite;
+}
+
+.portal.visible {
+    opacity: 1;
+}
+
+.portal::before,
+.portal::after {
+    content: "";
+
+    position: absolute;
+    border-radius: 50%;
+
+    border:
+        1px solid rgba(160, 100, 255, .6);
+}
+
+.portal::before {
+    inset: 10px;
+}
+
+.portal::after {
+    inset: 21px;
+
+    border-color:
+        rgba(255, 100, 210, .45);
+}
+
+@keyframes portalPulse {
+    0%, 100% {
+        transform:
+            translateX(-50%)
+            scaleX(1)
+            scaleY(.65);
+    }
+
+    50% {
+        transform:
+            translateX(-50%)
+            scaleX(1.15)
+            scaleY(.85);
+    }
+}
+
+/* =====================================================
+   PARTÍCULAS
+===================================================== */
+
+#particles {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+
+    z-index: 6;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+
+    border-radius: 50%;
+
+    background: var(--color);
+
+    box-shadow:
+        0 0 5px var(--color),
+        0 0 12px var(--color);
+
+    animation:
+        particleRise var(--speed)
+        linear forwards;
+}
+
+@keyframes particleRise {
+    0% {
+        transform:
+            translate(0, 0)
+            scale(.2);
+
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    75% {
+        opacity: .8;
+    }
+
+    100% {
+        transform:
+            translate(
+                var(--drift),
+                -85vh
+            )
+            scale(1.3);
+
+        opacity: 0;
+    }
+}
+
+/* =====================================================
+   BOTÓN MÚSICA
+===================================================== */
+
+.music-button {
+    position: fixed;
+
+    top: 20px;
+    right: 20px;
+
+    width: 46px;
+    height: 46px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid rgba(180, 150, 255, .4);
+
+    background:
+        rgba(8, 8, 30, .5);
+
+    backdrop-filter: blur(8px);
+
+    color: white;
+
+    font-size: 19px;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    z-index: 100;
+
+    box-shadow:
+        0 0 15px rgba(120, 80, 255, .4);
+}
+
+.music-button.visible {
+    display: flex;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .intro-title {
+        font-size: clamp(42px, 12vw, 65px);
+    }
+
+    #message {
+        top: 5%;
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    #lily {
+        width: 340px;
+        top: 59%;
+    }
+
+    .portal {
+        width: 230px;
+        bottom: 9%;
+    }
+
+    .continue {
+        margin-top: 55px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     MÚSICA
+     Pon musica.mp3 en la misma carpeta que index.html
+===================================================== -->
+
+<audio
+    id="backgroundMusic"
+    src="Ruth B - Dandelions (Sub. Español  Lyrics).mp3"
+    preload="auto"
+    loop>
+</audio>
+
+<button
+    id="musicButton"
+    class="music-button"
+    title="Activar / desactivar música">
+    ♫
+</button>
+
+
+<!-- =====================================================
+     PRIMERA PÁGINA
+===================================================== -->
+
+<section class="page" id="page1">
+
+    <div class="stars"></div>
+
+    <div class="nebula one"></div>
+    <div class="nebula two"></div>
+    <div class="nebula three"></div>
+
+    <div class="shooting-star s1"></div>
+    <div class="shooting-star s2"></div>
+
+    <div class="intro" id="intro">
+
+        <div class="intro-title">
+            feliz día
+            <br>
+            del pendejismo
+            <br>
+            nico :D
+        </div>
+
+        <div class="continue">
+            toca para continuar
+        </div>
+
+        <div class="arrow">
+            ↓
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SEGUNDA PÁGINA
+===================================================== -->
+
+<section class="page" id="page2">
+
+    <div class="stars"></div>
+
+    <div class="nebula one"></div>
+    <div class="nebula two"></div>
+    <div class="nebula three"></div>
+
+    <div class="shooting-star s1"></div>
+    <div class="shooting-star s2"></div>
+
+    <div id="particles"></div>
+
+
+    <div class="scene">
+
+        <!-- MENSAJES -->
+        <div id="message"></div>
+
+
+        <!-- =================================================
+             LIRIO
+        ================================================== -->
+
+        <svg
+            id="lily"
+            viewBox="0 0 500 700"
+            xmlns="http://www.w3.org/2000/svg">
+
+
+            <!-- TALLO -->
+
+            <path
+                id="stem"
+                class="lily-part blue"
+                d="
+                M250 635
+                C248 580 254 530 250 475
+                C247 420 251 365 250 315
+                "
+            />
+
+
+            <!-- HOJA IZQUIERDA -->
+
+            <path
+                id="leafLeft"
+                class="lily-part purple"
+                d="
+                M249 520
+
+                C215 485
+                165 465
+                115 505
+
+                C170 505
+                215 530
+                249 560
+                "
+            />
+
+
+            <!-- HOJA DERECHA -->
+
+            <path
+                id="leafRight"
+                class="lily-part blue"
+                d="
+                M250 465
+
+                C290 425
+                340 425
+                395 470
+
+                C335 465
+                290 490
+                250 525
+                "
+            />
+
+
+            <!-- PÉTALO CENTRAL -->
+
+            <path
+                id="petalCenter"
+                class="lily-part white"
+                d="
+                M250 315
+
+                C220 260
+                215 185
+                250 95
+
+                C285 185
+                280 260
+                250 315
+                Z
+                "
+            />
+
+
+            <!-- PÉTALO SUPERIOR IZQUIERDO -->
+
+            <path
+                id="petalLeft"
+                class="lily-part blue"
+                d="
+                M250 315
+
+                C205 280
+                145 235
+                95 160
+
+                C175 170
+                225 220
+                250 315
+                Z
+                "
+            />
+
+
+            <!-- PÉTALO SUPERIOR DERECHO -->
+
+            <path
+                id="petalRight"
+                class="lily-part purple"
+                d="
+                M250 315
+
+                C295 280
+                355 235
+                405 160
+
+                C325 170
+                275 220
+                250 315
+                Z
+                "
+            />
+
+
+            <!-- PÉTALO INFERIOR IZQUIERDO -->
+
+            <path
+                id="petalBottomLeft"
+                class="lily-part pink"
+                d="
+                M250 315
+
+                C185 300
+                125 315
+                80 365
+
+                C150 380
+                210 360
+                250 315
+                Z
+                "
+            />
+
+
+            <!-- PÉTALO INFERIOR DERECHO -->
+
+            <path
+                id="petalBottomRight"
+                class="lily-part blue"
+                d="
+                M250 315
+
+                C315 300
+                375 315
+                420 365
+
+                C350 380
+                290 360
+                250 315
+                Z
+                "
+            />
+
+
+            <!-- ESTAMBRES -->
+
+            <path
+                id="stamen1"
+                class="lily-part pink"
+                d="
+                M250 310
+                C230 280
+                220 245
+                220 205
+                "
+            />
+
+            <path
+                id="stamen2"
+                class="lily-part purple"
+                d="
+                M250 310
+                C270 280
+                280 245
+                280 205
+                "
+            />
+
+            <path
+                id="stamen3"
+                class="lily-part pink"
+                d="
+                M250 310
+                C250 265
+                250 225
+                250 185
+                "
+            />
+
+
+            <!-- PUNTAS -->
+
+            <circle
+                id="tip1"
+                class="stamen-tip"
+                cx="220"
+                cy="202"
+                r="6"
+            />
+
+            <circle
+                id="tip2"
+                class="stamen-tip"
+                cx="280"
+                cy="202"
+                r="6"
+            />
+
+            <circle
+                id="tip3"
+                class="stamen-tip"
+                cx="250"
+                cy="182"
+                r="6"
+            />
+
+
+            <!-- CENTRO -->
+
+            <circle
+                id="flowerCore"
+                class="flower-core"
+                cx="250"
+                cy="312"
+                r="12"
+            />
+
+        </svg>
+
+
+        <!-- PORTAL -->
+
+        <div
+            class="portal"
+            id="portal">
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* =====================================================
+   ELEMENTOS
+===================================================== */
+
+const page1 =
+    document.getElementById("page1");
+
+const page2 =
+    document.getElementById("page2");
+
+const intro =
+    document.getElementById("intro");
+
+const message =
+    document.getElementById("message");
+
+const portal =
+    document.getElementById("portal");
+
+const particles =
+    document.getElementById("particles");
+
+const music =
+    document.getElementById("backgroundMusic");
+
+const musicButton =
+    document.getElementById("musicButton");
+
+
+/* =====================================================
+   MENSAJE DIVIDIDO EN 6 ETAPAS
+===================================================== */
+
+const messages = [
+
+    `
+    Aunque la vida no siempre nos trate
+    como queremos...
+    `,
+
+    `
+    aunque a veces las personas se vayan
+    y nos encontremos abrazando
+    los recuerdos del ayer...
+    `,
+
+    `
+    cada vez que decides avanzar,
+    <span class="highlight">
+    estás dando un paso gigante.
+    </span>
+    `,
+
+    `
+    No olvides nunca la hermosa
+    <span class="highlight">
+    luz que llevas dentro.
+    </span>
+    `,
+
+    `
+    Eres una persona increíble,
+    capaz de florecer incluso después
+    de las tormentas más difíciles.
+    `,
+
+    `
+    Sigue adelante; el futuro siempre guarda
+    sorpresas maravillosas para alguien
+    con un corazón tan valiente como el tuyo. ✨
+    `
+
+];
+
+
+/* =====================================================
+   CONSTRUCCIÓN DEL LIRIO
+
+   Cada etapa del mensaje hace crecer una parte.
+===================================================== */
+
+const buildSteps = [
+
+    // ETAPA 1
+    ["stem"],
+
+    // ETAPA 2
+    ["leafLeft", "leafRight"],
+
+    // ETAPA 3
+    ["petalCenter"],
+
+    // ETAPA 4
+    ["petalLeft", "petalRight"],
+
+    // ETAPA 5
+    [
+        "petalBottomLeft",
+        "petalBottomRight"
+    ],
+
+    // ETAPA 6
+    [
+        "stamen1",
+        "stamen2",
+        "stamen3",
+        "tip1",
+        "tip2",
+        "tip3",
+        "flowerCore"
+    ]
+
+];
+
+
+/* =====================================================
+   COMENZAR
+===================================================== */
+
+intro.addEventListener("click", () => {
+
+    page1.classList.add("hide");
+
+    /* Música: el clic permite que funcione
+       correctamente en la mayoría de navegadores */
+
+    music.volume = 0.42;
+
+    music.play().catch(() => {});
+
+
+    setTimeout(() => {
+
+        page2.classList.add("show");
+
+        portal.classList.add("visible");
+
+        musicButton.classList.add("visible");
+
+        /* Primera explosión */
+
+        createBurst(60);
+
+        setTimeout(() => {
+
+            showStage(0);
+
+        }, 1600);
+
+    }, 900);
+
+});
+
+
+/* =====================================================
+   DURACIÓN DE CADA ETAPA
+===================================================== */
+
+const stageDuration = 5200;
+
+const transitionDuration = 1000;
+
+
+/* =====================================================
+   MOSTRAR ETAPA
+===================================================== */
+
+function showStage(index) {
+
+    if (index >= messages.length) {
+        finalEffect();
+        return;
+    }
+
+
+    /* -----------------------------
+       TEXTO
+    ------------------------------ */
+
+    message.classList.remove("visible");
+
+    message.classList.add("hidden");
+
+
+    setTimeout(() => {
+
+        message.innerHTML =
+            messages[index];
+
+
+        message.classList.remove("hidden");
+
+        message.classList.add("visible");
+
+
+        /* -----------------------------
+           CONSTRUIR FLOR
+        ------------------------------ */
+
+        buildSteps[index].forEach(id => {
+
+            const element =
+                document.getElementById(id);
+
+            if (element) {
+
+                element.classList.add(
+                    "active"
+                );
+
+            }
+
+        });
+
+
+        /* Partículas cada vez que
+           nace una nueva parte */
+
+        createBurst(
+            35 + index * 8
+        );
+
+
+        /* -----------------------------
+           DESAPARECER MENSAJE
+        ------------------------------ */
+
+        setTimeout(() => {
+
+            message.classList.remove(
+                "visible"
+            );
+
+            message.classList.add(
+                "hidden"
+            );
+
+
+            setTimeout(() => {
+
+                showStage(index + 1);
+
+            }, transitionDuration);
+
+
+        }, stageDuration);
+
+
+    }, 700);
+
+}
+
+
+/* =====================================================
+   COLORES DE PARTÍCULAS
+===================================================== */
+
+const particleColors = [
+
+    "#43baff",   // azul
+
+    "#756cff",   // índigo
+
+    "#9d6dff",   // violeta
+
+    "#ca75ff",   // morado claro
+
+    "#ff72ca",   // rosa
+
+    "#ff9de2",   // rosa claro
+
+    "#ffffff",   // blanco
+
+    "#75e5ff",   // cyan
+
+    "#ffd27a"    // dorado suave
+
+];
+
+
+/* =====================================================
+   CREAR PARTÍCULA
+===================================================== */
+
+function createParticle() {
+
+    const p =
+        document.createElement("div");
+
+    p.classList.add("particle");
+
+
+    const color =
+        particleColors[
+            Math.floor(
+                Math.random() *
+                particleColors.length
+            )
+        ];
+
+
+    const size =
+        Math.random() * 3.5 + 1;
+
+
+    /* Nacen principalmente desde
+       el portal central */
+
+    const startX =
+        42 + Math.random() * 16;
+
+    const startY =
+        5 + Math.random() * 5;
+
+
+    const drift =
+        (
+            Math.random() * 260
+            - 130
+        ) + "px";
+
+
+    p.style.left =
+        startX + "%";
+
+    p.style.bottom =
+        startY + "%";
+
+
+    p.style.width =
+        size + "px";
+
+    p.style.height =
+        size + "px";
+
+
+    p.style.setProperty(
+        "--color",
+        color
+    );
+
+
+    p.style.setProperty(
+        "--speed",
+        (
+            Math.random() * 4 + 5
+        ) + "s"
+    );
+
+
+    p.style.setProperty(
+        "--drift",
+        drift
+    );
+
+
+    particles.appendChild(p);
+
+
+    setTimeout(() => {
+
+        p.remove();
+
+    }, 10000);
+
+}
+
+
+/* =====================================================
+   EXPLOSIÓN
+===================================================== */
+
+function createBurst(amount = 40) {
+
+    for (
+        let i = 0;
+        i < amount;
+        i++
+    ) {
+
+        setTimeout(() => {
+
+            createParticle();
+
+        }, i * 18);
+
+    }
+
+}
+
+
+/* =====================================================
+   PARTÍCULAS CONSTANTES
+===================================================== */
+
+setInterval(() => {
+
+    if (
+        page2.classList.contains("show")
+    ) {
+
+        createParticle();
+
+    }
+
+}, 150);
+
+
+/* =====================================================
+   EFECTO FINAL
+===================================================== */
+
+function finalEffect() {
+
+    /* La flor ya está completa */
+
+    createBurst(150);
+
+
+    setTimeout(() => {
+
+        message.innerHTML = `
+            <span class="highlight">
+                Sigue floreciendo ✨
+            </span>
+        `;
+
+        message.classList.remove(
+            "hidden"
+        );
+
+        message.classList.add(
+            "visible"
+        );
+
+    }, 1300);
+
+}
+
+
+/* =====================================================
+   MÚSICA ON / OFF
+===================================================== */
+
+musicButton.addEventListener(
+    "click",
+    () => {
+
+        if (music.paused) {
+
+            music.play();
+
+            musicButton.textContent =
+                "♫";
+
+        }
+
+        else {
+
+            music.pause();
+
+            musicButton.textContent =
+                "♪";
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   CREAR ESTRELLAS
+===================================================== */
+
+document
+.querySelectorAll(".stars")
+.forEach(container => {
+
+    for (
+        let i = 0;
+        i < 190;
+        i++
+    ) {
+
+        const star =
+            document.createElement("div");
+
+        star.classList.add("star");
+
+
+        const size =
+            Math.random() * 2.6 + .4;
+
+
+        const starColors = [
+
+            "#ffffff",
+
+            "#64baff",
+
+            "#a178ff",
+
+            "#ff83d6",
+
+            "#80eaff",
+
+            "#ffd7a0"
+
+        ];
+
+
+        const color =
+            starColors[
+                Math.floor(
+                    Math.random() *
+                    starColors.length
+                )
+            ];
+
+
+        star.style.width =
+            size + "px";
+
+        star.style.height =
+            size + "px";
+
+
+        star.style.left =
+            Math.random() * 100 + "%";
+
+        star.style.top =
+            Math.random() * 100 + "%";
+
+
+        star.style.background =
+            color;
+
+
+        star.style.boxShadow =
+            `0 0 ${size * 5}px ${color}`;
+
+
+        star.style.setProperty(
+            "--duration",
+            (
+                Math.random() * 4 + 2
+            ) + "s"
+        );
+
+
+        star.style.animationDelay =
+            (
+                Math.random() * 5
+            ) + "s";
+
+
+        container.appendChild(star);
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
